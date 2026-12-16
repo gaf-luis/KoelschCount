@@ -2,7 +2,7 @@
     "name": "KölschCount",
     "short_name": "KölschCount",
     "description": "Dein persönlicher Kölsch-Zähler",
-    "start_url": "./index.html",
+    "start_url": "./",
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",

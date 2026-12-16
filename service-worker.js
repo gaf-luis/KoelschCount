@@ -1,4 +1,4 @@
-const CACHE_NAME = "koelschcount-v1";
+const CACHE_NAME = "koelschcount-v2";
 
 const FILES_TO_CACHE = [
     "./index.html",
