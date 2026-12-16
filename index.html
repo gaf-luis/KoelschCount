@@ -61,6 +61,10 @@ dialog p { line-height:1.5; color:#d5e0ed; }
 .stat strong { font-variant-numeric:tabular-nums; }
 @media (max-height:650px) and (orientation:portrait) { .hero { max-height:130px; } .count { font-size:72px; } .control { min-height:58px; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+.history-day { margin:18px 0 4px; font-size:15px; color:var(--gold); display:flex; justify-content:space-between; }
+.history-entry { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid #ffffff24; }
+.history-entry button { background:transparent; border:1px solid #ffffff55; border-radius:8px; padding:8px 12px; min-height:40px; }
+.history-list { max-height:35dvh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -84,7 +88,7 @@ dialog p { line-height:1.5; color:#d5e0ed; }
   <p class="notice" id="notice" role="status"></p>
 </main>
 <dialog id="resetDialog"><h2>Zähler zurücksetzen?</h2><p>Der aktuelle Zähler wird auf null gesetzt. Die bisherigen Einträge bleiben in der lokalen Statistik erhalten.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmReset">Zurücksetzen</button></div></dialog>
-<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute erfasst</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt erfasst</span><strong id="statTotal">0</strong></div><p>Die Statistik beruht ausschließlich auf deinen eigenen Einträgen und wird auf diesem Gerät gespeichert.</p><div class="dialog-actions"><button data-close>Schließen</button></div></dialog>
+<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute erfasst</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt erfasst</span><strong id="statTotal">0</strong></div><h3>Verlauf</h3><div id="history" class="history-list"></div><p>Die Statistik beruht ausschließlich auf deinen eigenen Einträgen und wird auf diesem Gerät gespeichert.</p><div class="dialog-actions"><button data-close>Schließen</button></div></dialog>
 <dialog id="settingsDialog"><h2>Einstellungen</h2><p>Alle Einträge werden lokal in diesem Browser gespeichert. Es werden keine Daten an einen Server übertragen.</p><div class="dialog-actions"><button id="erase">Alle Daten löschen</button><button data-close>Schließen</button></div></dialog>
 <dialog id="eraseDialog"><h2>Alle Daten löschen?</h2><p>Der Zähler und die gesamte Statistik werden unwiderruflich auf null gesetzt.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmErase">Löschen</button></div></dialog>
 <script>
@@ -109,6 +113,7 @@ function render() {
   $("count").textContent = state.current.length;
   $("subtract").disabled = state.current.length === 0;
   $("reset").disabled = state.current.length === 0;
+  if ($("statsDialog").open) renderStats();
 }
 function save() {
   try {
@@ -128,14 +133,51 @@ $("confirmReset").addEventListener("click", () => {
   state.archive = state.archive.concat(state.current);
   state.current = []; save(); $("resetDialog").close();
 });
-$("stats").addEventListener("click", () => {
-  const all = state.archive.concat(state.current);
+function renderStats() {
+  const all = ["archive", "current"].flatMap(bucket =>
+    state[bucket].map((time, index) => ({time, index, bucket}))
+  ).sort((a,b) => b.time - a.time);
   const now = new Date();
   const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1).getTime();
   $("statCurrent").textContent = state.current.length;
-  $("statToday").textContent = all.filter(t => t >= dayStart && t < nextDay).length;
+  $("statToday").textContent = all.filter(e => e.time >= dayStart && e.time < nextDay).length;
   $("statTotal").textContent = all.length;
+  const history = $("history");
+  history.replaceChildren();
+  const groups = new Map();
+  for (const entry of all) {
+    const date = new Date(entry.time).toLocaleDateString("de-DE", {weekday:"long", day:"2-digit", month:"2-digit", year:"numeric"});
+    if (!groups.has(date)) groups.set(date, []);
+    groups.get(date).push(entry);
+  }
+  if (!all.length) history.textContent = "Noch keine Einträge vorhanden.";
+  for (const [date, entries] of groups) {
+    const heading = document.createElement("h4");
+    heading.className = "history-day";
+    heading.textContent = `${date} · ${entries.length} Kölsch`;
+    history.append(heading);
+    for (const entry of entries) {
+      const row = document.createElement("div");
+      row.className = "history-entry";
+      const label = document.createElement("span");
+      label.textContent = new Date(entry.time).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit", second:"2-digit"}) + " Uhr";
+      const remove = document.createElement("button");
+      remove.textContent = "Löschen";
+      remove.setAttribute("aria-label", `Eintrag vom ${date}, ${label.textContent} löschen`);
+      remove.addEventListener("click", () => {
+        if (!confirm("Diesen Eintrag löschen?")) return;
+        if (state[entry.bucket][entry.index] !== entry.time) { renderStats(); return; }
+        state[entry.bucket].splice(entry.index, 1);
+        save();
+      });
+      row.append(label, remove);
+      history.append(row);
+    }
+  }
+}
+$("stats").addEventListener("click", () => {
+  renderStats();
   $("statsDialog").showModal();
 });
 $("settings").addEventListener("click", () => $("settingsDialog").showModal());
