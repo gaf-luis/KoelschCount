@@ -63,7 +63,8 @@ dialog p { line-height:1.5; color:#d5e0ed; }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 .history-day { margin:18px 0 4px; font-size:15px; color:var(--gold); display:flex; justify-content:space-between; }
 .history-entry { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid #ffffff24; }
-.history-entry button { background:transparent; border:1px solid #ffffff55; border-radius:8px; padding:8px 12px; min-height:40px; }
+.history-entry button { background:transparent; border:0; border-radius:8px; padding:0; width:44px; height:44px; flex:none; display:grid; place-items:center; color:var(--gold); }
+.history-entry button svg { width:18px; height:18px; pointer-events:none; }
 .history-list { max-height:35dvh; overflow:auto; }
 </style>
 </head>
@@ -88,7 +89,7 @@ dialog p { line-height:1.5; color:#d5e0ed; }
   <p class="notice" id="notice" role="status"></p>
 </main>
 <dialog id="resetDialog"><h2>Zähler zurücksetzen?</h2><p>Der aktuelle Zähler wird auf null gesetzt. Die bisherigen Einträge bleiben in der lokalen Statistik erhalten.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmReset">Zurücksetzen</button></div></dialog>
-<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute erfasst</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt erfasst</span><strong id="statTotal">0</strong></div><h3>Verlauf</h3><div id="history" class="history-list"></div><p>Die Statistik beruht ausschließlich auf deinen eigenen Einträgen und wird auf diesem Gerät gespeichert.</p><div class="dialog-actions"><button data-close>Schließen</button></div></dialog>
+<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute erfasst</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt erfasst</span><strong id="statTotal">0</strong></div><h3>Verlauf</h3><div id="history" class="history-list"></div><div class="dialog-actions"><button data-close>Schließen</button></div></dialog>
 <dialog id="settingsDialog"><h2>Einstellungen</h2><p>Alle Einträge werden lokal in diesem Browser gespeichert. Es werden keine Daten an einen Server übertragen.</p><div class="dialog-actions"><button id="erase">Alle Daten löschen</button><button data-close>Schließen</button></div></dialog>
 <dialog id="eraseDialog"><h2>Alle Daten löschen?</h2><p>Der Zähler und die gesamte Statistik werden unwiderruflich auf null gesetzt.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmErase">Löschen</button></div></dialog>
 <script>
@@ -163,7 +164,7 @@ function renderStats() {
       const label = document.createElement("span");
       label.textContent = new Date(entry.time).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit", second:"2-digit"}) + " Uhr";
       const remove = document.createElement("button");
-      remove.textContent = "Löschen";
+      remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';
       remove.setAttribute("aria-label", `Eintrag vom ${date}, ${label.textContent} löschen`);
       remove.addEventListener("click", () => {
         if (!confirm("Diesen Eintrag löschen?")) return;
