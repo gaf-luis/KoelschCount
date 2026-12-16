@@ -3,8 +3,8 @@ const CACHE_NAME = "koelschcount-v4";
 const FILES_TO_CACHE = [
     "./index.html",
     "./manifest.json",
-    "./icons/koelschcount-icon-navy-192.png",
-    "./icons/koelschcount-icon-navy-512.png"
+    "./icons/koelschcount-icon-00263e-192.png",
+    "./icons/koelschcount-icon-00263e-512.png"
 ];
 
 self.addEventListener("install", event => {
