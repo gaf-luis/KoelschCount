@@ -55,7 +55,7 @@ dialog h2 { margin:0 0 18px; font-size:24px; }
 dialog p { line-height:1.5; color:#d5e0ed; }
 .dialog-actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
 .dialog-actions button { min-height:46px; flex:1; border-radius:10px; border:1px solid var(--gold); background:#0a3a59; padding:8px; }
-.dialog-actions .primary { background:var(--gold); color:#012539; font-weight:bold; }
+.dialog-actions .primary { background:#fffaee; color:#012539; font-weight:bold; }
 .stat { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #ffffff24; }
 .stat strong { font-variant-numeric:tabular-nums; }
 @media (max-height:650px) and (orientation:portrait) { .hero { max-height:220px; } .count { font-size:72px; } .control { min-height:58px; } }
@@ -312,11 +312,15 @@ dialog::backdrop { background:#0009; }
 .add-plus { width:clamp(34.2px, 14.4vw, 59.4px); }
 
 /* Move only the branding unit down by 5px. */
-.hero .brand-lockup { translate: 0 5px; }
+.hero .brand-lockup { translate: 0 10px; }
 
 /* Optical centering of the counter text. */
 .readout h2 { position:relative; left:1px; }
 .readout .count { position:relative; left:-2px; }
+.history-day { color:var(--white); display:block; }
+.history-day-total { color:var(--gold); }
+
+#statsDialog > h3 { margin-top: 30px; }
 </style>
 </head>
 <body>
@@ -407,7 +411,12 @@ function renderStats() {
   for (const [date, entries] of groups) {
     const heading = document.createElement("h4");
     heading.className = "history-day";
-    heading.textContent = `${date} · ${entries.length} Kölsch`;
+    const dateLabel = document.createElement("span");
+    dateLabel.textContent = `${date} · `;
+    const dailyTotal = document.createElement("span");
+    dailyTotal.className = "history-day-total";
+    dailyTotal.textContent = `${entries.length} Kölsch`;
+    heading.append(dateLabel, dailyTotal);
     history.append(heading);
     for (const entry of entries) {
       const row = document.createElement("div");
