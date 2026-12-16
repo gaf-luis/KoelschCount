@@ -120,7 +120,7 @@ h1 span { color:var(--gold); }
 .readout h2 { font-size:clamp(12px,3.5vw,17px); text-transform:uppercase; letter-spacing:2px; font-weight:500; color:#b7c8da; }
 .count { font-size:clamp(88px,29vw,148px); line-height:1; margin:5px 0 0; }
 .add-wrap { padding:14px 0 22px; }
-.add { width:min(73vw,330px,35dvh); border:1px solid #e4b85dbb; background:radial-gradient(circle at 50% 43%,#25486b 0%,#102e50 48%,#061b39 82%); box-shadow:0 12px 40px #0004,inset 0 0 24px #ffffff08; transition:transform .15s ease; }
+.add { width:min(61.32vw,277.2px,29.4dvh); border:1px solid #e4b85dbb; background:radial-gradient(circle at 50% 43%,#25486b 0%,#102e50 48%,#061b39 82%); box-shadow:0 12px 40px #0004,inset 0 0 24px #ffffff08; transition:transform .15s ease; }
 .add-plus { right:9%; bottom:9%; width:23%; }
 .controls { grid-template-columns:1fr 1.28fr 1fr; gap:0; padding:5px; border:1px solid #ffffff20; border-radius:22px; background:#ffffff09; backdrop-filter:blur(12px); }
 .control { background:transparent; border:0; border-radius:16px; min-height:65px; font-size:clamp(11px,3.2vw,14px); color:#b7c8da; gap:6px; }
@@ -150,6 +150,26 @@ dialog::backdrop { background:#0009; }
 .settings { z-index:3; }
 .hero .brand-logo { top:calc(24% + 15px); }
 @media (max-width:360px) { .top h1 { font-size:25px; } }
+/* Compact top spacing, preserving device safe areas. */
+.app { padding-top:max(4px,env(safe-area-inset-top)); }
+.top { margin-top:-8px; }
+.settings { top:11px; }
+
+/* Compact branding and skyline; finish the fade above the counter. */
+.top { margin-top:0; padding:2px 0 0; }
+.top h1 { transform:none; }
+.settings { top:0; }
+.hero { height:clamp(145px,22dvh,210px); overflow:hidden; }
+.hero .brand-logo { top:20%; width:clamp(100px,32vw,160px); }
+.hero::before {
+  height:100%;
+  background-size:100% 100%,100% 100%,125% auto;
+  background-position:center,center,61% 78%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+}
+.readout { margin-top:26px; }
+@media (max-height:650px) and (orientation:portrait) { .hero { height:clamp(110px,21dvh,145px); } }
 </style>
 </head>
 <body>
