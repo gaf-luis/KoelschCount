@@ -310,6 +310,13 @@ dialog::backdrop { background:#0009; }
 
 /* Reduce the plus by 10%, preserving its center. */
 .add-plus { width:clamp(34.2px, 14.4vw, 59.4px); }
+
+/* Move only the branding unit down by 5px. */
+.hero .brand-lockup { translate: 0 5px; }
+
+/* Optical centering of the counter text. */
+.readout h2 { position:relative; left:1px; }
+.readout .count { position:relative; left:-2px; }
 </style>
 </head>
 <body>
@@ -328,7 +335,7 @@ dialog::backdrop { background:#0009; }
   <p class="notice" id="notice" role="status"></p>
 </main>
 <dialog id="resetDialog"><h2>Zähler zurücksetzen?</h2><p>Der aktuelle Zähler wird auf null gesetzt. Die bisherigen Einträge bleiben in der lokalen Statistik erhalten.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmReset">Zurücksetzen</button></div></dialog>
-<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute erfasst</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt erfasst</span><strong id="statTotal">0</strong></div><h3>Verlauf</h3><div id="history" class="history-list"></div><div class="dialog-actions"><button id="erase">Alle Daten löschen</button><button data-close>Schließen</button></div></dialog>
+<dialog id="statsDialog"><h2>Statistik</h2><div class="stat"><span>Aktueller Zähler</span><strong id="statCurrent">0</strong></div><div class="stat"><span>Heute</span><strong id="statToday">0</strong></div><div class="stat"><span>Insgesamt</span><strong id="statTotal">0</strong></div><h3>Verlauf</h3><div id="history" class="history-list"></div><div class="dialog-actions"><button id="erase">Alle Daten löschen</button><button data-close>Schließen</button></div></dialog>
 <dialog id="eraseDialog"><h2>Alle Daten löschen?</h2><p>Der Zähler und die gesamte Statistik werden unwiderruflich auf null gesetzt.</p><div class="dialog-actions"><button data-close>Abbrechen</button><button class="primary" id="confirmErase">Löschen</button></div></dialog>
 <script>
 "use strict";
